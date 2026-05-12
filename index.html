@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অনলাইন বিচার সহায়তা — AI-ODR Bangladesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1B8C5C;--green2:#0F6E42;--green-light:#E4F5ED;--green-ultra:#D0EDE0;
+  --red:#D94040;--red-light:#FBE9E9;
+  --blue:#2B6CB0;--blue-light:#EBF4FF;
+  --amber:#C07A00;--amber-light:#FEF3D0;
+  --purple:#5A3E9B;--purple-light:#EEE8FF;
+  --gray:#F5F4F0;--gray2:#E8E7E2;--gray3:#9E9C95;
+  --text:#1A1A18;--text2:#4A4A45;--text3:#8A8A82;
+  --white:#FFFFFF;
+  --radius:10px;--radius-lg:16px;--radius-xl:22px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.06);
+  --font:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
+}
+body{font-family:var(--font);background:#F0EFE9;color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
+
+/* ── Layout ── */
+.app-shell{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--green2);flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.main{flex:1;overflow-y:auto;padding:20px 24px}
+
+/* ── Sidebar ── */
+.sb-brand{padding:18px 16px 12px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sb-logo{width:40px;height:40px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.sb-logo i{font-size:20px;color:#fff}
+.sb-title{color:#fff;font-size:14px;font-weight:600;line-height:1.3}
+.sb-sub{color:rgba(255,255,255,.6);font-size:10px;margin-top:2px}
+.sb-section{padding:10px 12px 4px;color:rgba(255,255,255,.4);font-size:10px;text-transform:uppercase;letter-spacing:.6px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 16px;cursor:pointer;transition:all .15s;color:rgba(255,255,255,.75);font-size:12.5px;border-left:2px solid transparent}
+.sb-item i{font-size:16px;flex-shrink:0}
+.sb-item:hover{background:rgba(255,255,255,.08);color:#fff}
+.sb-item.active{background:rgba(255,255,255,.15);color:#fff;border-left-color:#fff}
+.sb-item .badge-new{background:rgba(255,255,255,.2);color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:auto}
+.sb-footer{margin-top:auto;padding:12px 16px;border-top:1px solid rgba(255,255,255,.1)}
+.sb-user{display:flex;align-items:center;gap:8px}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}
+.sb-uname{color:#fff;font-size:12px;font-weight:500}
+.sb-urole{color:rgba(255,255,255,.5);font-size:10px}
+
+/* ── Screen container ── */
+.screen{display:none;animation:fadeUp .2s ease}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── Page header ── */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.page-title{font-size:20px;font-weight:600;color:var(--text)}
+.page-sub{font-size:13px;color:var(--text3);margin-top:2px}
+.header-actions{display:flex;gap:8px;align-items:center}
+
+/* ── Phone frame ── */
+.phone-frame{width:340px;margin:0 auto;background:var(--white);border-radius:32px;border:2px solid var(--gray2);overflow:hidden;box-shadow:var(--shadow)}
+.phone-status{background:var(--green);height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.phone-status-left{display:flex;align-items:center;gap:8px}
+.phone-status-icon{width:30px;height:30px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.phone-status-icon i{font-size:15px;color:#fff}
+.app-name-text{color:#fff;font-size:13px;font-weight:600}
+.app-sub-text{color:rgba(255,255,255,.7);font-size:10px}
+.phone-content{padding:18px 16px;max-height:620px;overflow-y:auto}
+
+/* ── Cards ── */
+.card{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--gray2);padding:14px 16px;margin-bottom:12px}
+.card-sm{background:var(--gray);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px}
+.card-accent{background:var(--green-light);border:1px solid rgba(27,140,92,.2);border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:10px}
+.card-warn{background:var(--amber-light);border:1px solid rgba(192,122,0,.25);border-radius:var(--radius);padding:10px 12px;margin-bottom:10px}
+.card-danger{background:var(--red-light);border:1px solid rgba(217,64,64,.2);border-radius:var(--radius-lg);padding:14px 16px;margin-bottom:12px}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s;font-family:var(--font);width:100%;margin-bottom:8px}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green2)}
+.btn-secondary{background:var(--gray);color:var(--text);border:1px solid var(--gray2)}
+.btn-secondary:hover{background:var(--gray2)}
+.btn-outline{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn-outline:hover{background:var(--green-light)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#B83030}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--gray2)}
+.btn-sm{padding:7px 14px;font-size:12px;width:auto;margin-bottom:0}
+.btn-icon{width:36px;height:36px;padding:0;border-radius:50%;margin-bottom:0}
+
+/* ── Badges ── */
+.badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.badge-green{background:var(--green-light);color:#0F5C3A}
+.badge-blue{background:var(--blue-light);color:#1A4F8A}
+.badge-amber{background:var(--amber-light);color:#7A4E00}
+.badge-red{background:var(--red-light);color:#8B1A1A}
+.badge-purple{background:var(--purple-light);color:#3A2470}
+.badge-gray{background:var(--gray2);color:var(--text2)}
+.badge-live{background:#FFE5E5;color:#C00;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* ── Form ── */
+.field-group{margin-bottom:13px}
+.field-label{font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px;display:block}
+.field-input{width:100%;padding:10px 13px;border-radius:var(--radius);border:1.5px solid var(--gray2);background:var(--white);font-size:13px;color:var(--text);font-family:var(--font);transition:border-color .15s}
+.field-input:focus{outline:none;border-color:var(--green)}
+.field-hint{font-size:11px;color:var(--text3);margin-top:4px}
+
+/* ── Progress Steps ── */
+.steps-bar{display:flex;gap:5px;margin-bottom:16px}
+.step-seg{flex:1;height:4px;border-radius:2px}
+.step-seg.done{background:var(--green)}
+.step-seg.active{background:var(--amber)}
+.step-seg.pending{background:var(--gray2)}
+
+/* ── Hero block ── */
+.hero-circle{width:80px;height:80px;border-radius:50%;background:var(--green-light);border:2px solid rgba(27,140,92,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.hero-circle i{font-size:38px;color:var(--green)}
+.hero-title{font-size:20px;font-weight:600;text-align:center;margin-bottom:4px}
+.hero-sub{font-size:12px;color:var(--text3);text-align:center;margin-bottom:18px}
+
+/* ── Voice Box ── */
+.voice-box{background:var(--green-light);border:1px solid rgba(27,140,92,.25);border-radius:var(--radius-lg);padding:14px;margin-bottom:12px;cursor:pointer;text-align:center;transition:all .2s}
+.voice-box:hover{background:var(--green-ultra)}
+.mic-btn{width:48px;height:48px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;box-shadow:0 2px 8px rgba(27,140,92,.35)}
+.mic-btn i{font-size:22px;color:#fff}
+.wave-bars{display:flex;gap:3px;justify-content:center;align-items:flex-end;height:22px;margin-bottom:6px}
+.wb{width:5px;border-radius:3px;background:var(--green);animation:wave .8s ease-in-out infinite}
+.wb:nth-child(1){height:8px;animation-delay:0s}
+.wb:nth-child(2){height:16px;animation-delay:.1s}
+.wb:nth-child(3){height:22px;animation-delay:.2s}
+.wb:nth-child(4){height:14px;animation-delay:.3s}
+.wb:nth-child(5){height:8px;animation-delay:.4s}
+.wb:nth-child(6){height:18px;animation-delay:.15s}
+.wb:nth-child(7){height:10px;animation-delay:.35s}
+@keyframes wave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.5)}}
+
+/* ── AI Panel ── */
+.ai-panel{background:var(--purple-light);border:1px solid rgba(90,62,155,.2);border-radius:var(--radius);padding:10px 13px;margin-bottom:10px}
+.ai-label{font-size:11px;font-weight:600;color:var(--purple);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.ai-text{font-size:12px;color:#3A2470}
+
+/* ── Tags ── */
+.tag{font-size:11px;padding:4px 10px;background:var(--gray2);border-radius:10px;color:var(--text2);cursor:pointer;display:inline-block;margin:2px;transition:.15s}
+.tag:hover,.tag.sel{background:var(--green);color:#fff}
+.tag-row{flex-wrap:wrap;gap:4px;margin-bottom:10px}
+
+/* ── Metrics ── */
+.metrics-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-bottom:16px}
+.metric-card{background:var(--white);border-radius:var(--radius);padding:12px 14px;border:1px solid var(--gray2)}
+.metric-label{font-size:11px;color:var(--text3);margin-bottom:4px}
+.metric-val{font-size:26px;font-weight:600;color:var(--text);line-height:1}
+.metric-sub{font-size:11px;color:var(--green);margin-top:4px}
+
+/* ── Timeline ── */
+.timeline{list-style:none}
+.timeline li{display:flex;gap:12px;margin-bottom:16px;position:relative}
+.timeline li:not(:last-child)::before{content:'';position:absolute;left:15px;top:32px;width:1px;height:calc(100% + 4px);background:var(--gray2)}
+.tl-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.tl-done{background:var(--green);color:#fff}
+.tl-active{background:var(--amber-light);color:var(--amber);border:2px solid var(--amber)}
+.tl-pending{background:var(--gray2);color:var(--text3)}
+.tl-body{padding-top:6px}
+.tl-title{font-size:13px;font-weight:500;color:var(--text)}
+.tl-sub{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* ── Lawyer Card ── */
+.lawyer-card{background:var(--white);border:1.5px solid var(--gray2);border-radius:var(--radius-lg);padding:14px;margin-bottom:10px;transition:.15s;cursor:pointer}
+.lawyer-card:hover{border-color:var(--green);box-shadow:0 2px 8px rgba(27,140,92,.1)}
+.lawyer-card.best{border-color:var(--green);border-width:2px}
+.lc-top{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.lc-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex-shrink:0}
+.stars{color:#F59E0B;font-size:12px;letter-spacing:-1px}
+
+/* ── Progress bar ── */
+.prog-wrap{height:5px;background:var(--gray2);border-radius:3px;margin-top:6px}
+.prog-fill{height:100%;border-radius:3px;background:var(--green)}
+
+/* ── Calendar ── */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-head{font-size:10px;color:var(--text3);padding:4px 0;font-weight:500}
+.cal-day{font-size:12px;padding:7px 4px;border-radius:8px;cursor:pointer;transition:.15s;color:var(--text2)}
+.cal-day:hover{background:var(--green-light);color:var(--green)}
+.cal-day.avail{background:var(--green-light);color:var(--green);font-weight:500}
+.cal-day.sel{background:var(--green);color:#fff;font-weight:600}
+.cal-day.disabled{color:var(--gray2);cursor:default}
+
+/* ── Time slots ── */
+.slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.slot{padding:11px;border-radius:var(--radius);border:1.5px solid var(--gray2);text-align:center;cursor:pointer;transition:.15s}
+.slot:hover{border-color:var(--green);background:var(--green-light)}
+.slot.sel{border-color:var(--green);background:var(--green-light)}
+.slot-time{font-size:13px;font-weight:500;color:var(--text)}
+.slot-avail{font-size:11px;color:var(--text3);margin-top:2px}
+.slot.full{opacity:.4;cursor:default;pointer-events:none}
+
+/* ── Mediation Room ── */
+.video-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.video-tile{border-radius:var(--radius);padding:12px 8px;text-align:center}
+.vt-name{font-size:11px;font-weight:500;margin-top:5px}
+.vt-role{font-size:10px;opacity:.7;margin-top:1px}
+.chat-area{background:var(--gray);border-radius:var(--radius);padding:10px;margin-bottom:10px;height:130px;overflow:hidden}
+.msg{margin-bottom:7px}
+.mb-bubble{display:inline-block;padding:6px 11px;border-radius:13px;font-size:12px;max-width:78%}
+.msg-l .mb-bubble{background:var(--white);border:1px solid var(--gray2);color:var(--text)}
+.msg-r{text-align:right}
+.msg-r .mb-bubble{background:var(--green);color:#fff}
+.msg-who{font-size:10px;color:var(--text3);margin-bottom:2px}
+
+/* ── Heatmap ── */
+.hm-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px}
+.hm-cell{height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:500}
+
+/* ── Divider ── */
+hr{border:none;border-top:1px solid var(--gray2);margin:12px 0}
+
+/* ── Flex utils ── */
+.flex{display:flex}.items-c{align-items:center}.jc-b{justify-content:space-between}
+.g4{gap:4px}.g6{gap:6px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}
+.fw{flex-wrap:wrap}
+.f1{flex:1}
+
+/* ── Text utils ── */
+.t-center{text-align:center}
+.t-green{color:var(--green)}.t-red{color:var(--red)}.t-amber{color:var(--amber)}
+.t-muted{color:var(--text3)}.t-secondary{color:var(--text2)}
+.t-sm{font-size:12px}.t-xs{font-size:11px}.fw5{font-weight:500}.fw6{font-weight:600}
+.mb4{margin-bottom:4px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}
+.sec-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+
+/* ── Wide layout for officer/dashboard ── */
+.panel-wrap{background:var(--white);border-radius:var(--radius-xl);border:1px solid var(--gray2);overflow:hidden}
+.panel-head{background:var(--green2);color:#fff;padding:16px 22px;display:flex;align-items:center;gap:12px}
+.panel-head-title{font-size:16px;font-weight:600}
+.panel-head-sub{font-size:11px;opacity:.7;margin-top:1px}
+.panel-body{padding:20px 22px}
+
+/* ── Signature box ── */
+.sig-box{border:2px dashed var(--gray2);border-radius:var(--radius);height:64px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:12px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.sig-box:hover{border-color:var(--green);background:var(--green-light);color:var(--green)}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--gray2);border-radius:2px}
+
+/* ── Mobile responsive ── */
+@media(max-width:640px){
+  .sidebar{display:none}
+  .main{padding:12px}
+  .phone-frame{width:100%}
+  .metrics-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ── Decree doc ── */
+.decree-doc{background:#FAFAF7;border:1px solid var(--gray2);border-radius:var(--radius);padding:14px;font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px}
+.decree-seal{width:52px;height:52px;border-radius:50%;background:var(--green-light);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+
+/* ── Tag inputs ── */
+.type-btn{display:flex;align-items:center;gap:8px;padding:11px 13px;border-radius:var(--radius);border:1.5px solid var(--gray2);background:var(--white);cursor:pointer;margin-bottom:7px;transition:.15s}
+.type-btn:hover,.type-btn.active{border-color:var(--green);background:var(--green-light)}
+.type-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.type-icon i{font-size:16px}
+</style>
+</head>
+<body>
+<div class="app-shell">
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo"><i class="ti ti-building-bank"></i></div>
+    <div class="sb-title">অনলাইন বিচার সহায়তা</div>
+    <div class="sb-sub">AI-ODR Bangladesh</div>
+  </div>
+  <div class="sb-section">নাগরিক সেবা</div>
+  <div class="sb-item active" onclick="go(0)"><i class="ti ti-home"></i> স্বাগতম</div>
+  <div class="sb-item" onclick="go(1)"><i class="ti ti-id"></i> পরিচয় যাচাই</div>
+  <div class="sb-item" onclick="go(2)"><i class="ti ti-microphone"></i> অভিযোগ দাখিল</div>
+  <div class="sb-item" onclick="go(3)"><i class="ti ti-file-check"></i> মামলার সারসংক্ষেপ</div>
+  <div class="sb-section">মধ্যস্থতা প্রক্রিয়া</div>
+  <div class="sb-item" onclick="go(4)"><i class="ti ti-user-shield"></i> কর্মকর্তা পর্যালোচনা <span class="badge-new">৭</span></div>
+  <div class="sb-item" onclick="go(5)"><i class="ti ti-briefcase"></i> আইনজীবী নির্বাচন</div>
+  <div class="sb-item" onclick="go(6)"><i class="ti ti-calendar"></i> সময়সূচি নির্ধারণ</div>
+  <div class="sb-item" onclick="go(7)"><i class="ti ti-messages"></i> মধ্যস্থতা কক্ষ</div>
+  <div class="sb-section">নিষ্পত্তি</div>
+  <div class="sb-item" onclick="go(8)"><i class="ti ti-file-certificate"></i> সমঝোতা চুক্তি</div>
+  <div class="sb-item" onclick="go(9)"><i class="ti ti-gavel"></i> আদালতে প্রেরণ</div>
+  <div class="sb-item" onclick="go(10)"><i class="ti ti-list-check"></i> মামলার অগ্রগতি</div>
+  <div class="sb-section">প্রশাসন</div>
+  <div class="sb-item" onclick="go(11)"><i class="ti ti-chart-bar"></i> জাতীয় ড্যাশবোর্ড</div>
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-avatar">RI</div>
+      <div><div class="sb-uname">রফিকুল ইসলাম</div><div class="sb-urole">নাগরিক ব্যবহারকারী</div></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- ═══ S0: WELCOME ═══ -->
+<div class="screen active" id="s0">
+  <div class="page-header">
+    <div><div class="page-title">স্বাগতম</div><div class="page-sub">বাংলাদেশ অনলাইন বিচার সহায়তা প্ল্যাটফর্ম</div></div>
+    <div class="header-actions">
+      <span class="badge badge-green"><i class="ti ti-wifi"></i> সংযুক্ত</span>
+      <span class="badge badge-gray">বাংলা</span>
+    </div>
+  </div>
+  <div class="phone-frame">
+    <div class="phone-status">
+      <div class="phone-status-left">
+        <div class="phone-status-icon"><i class="ti ti-building-bank"></i></div>
+        <div><div class="app-name-text">অনলাইন বিচার সহায়তা</div><div class="app-sub-text">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div></div>
+      </div>
+      <span class="badge" style="background:rgba(255,255,255,.2);color:#fff;font-size:10px">EN</span>
+    </div>
+    <div class="phone-content">
+      <div style="text-align:center;padding:16px 0 12px">
+        <div class="hero-circle"><i class="ti ti-gavel"></i></div>
+        <div class="hero-title">বিচার সহায়তা</div>
+        <div class="hero-sub">AI-চালিত অনলাইন মধ্যস্থতা ও আদালত সেবা<br>CPC §৮৯A · আইন সহায়তা অধ্যাদেশ ২০২৫</div>
+      </div>
+      <div class="voice-box" onclick="go(2)">
+        <div class="mic-btn"><i class="ti ti-microphone"></i></div>
+        <div class="wave-bars"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div>
+        <div style="font-size:13px;font-weight:600;color:#0F5C3A">🎤 ভয়েসে বলুন</div>
+        <div class="t-xs t-muted" style="margin-top:2px">tap করুন ও কথা বলুন</div>
+      </div>
+      <button class="btn btn-primary" onclick="go(1)"><i class="ti ti-file-plus"></i> মামলা শুরু করুন</button>
+      <button class="btn btn-secondary" onclick="go(10)"><i class="ti ti-list-check"></i> আমার মামলা দেখুন</button>
+      <hr>
+      <div class="flex g8">
+        <button class="btn btn-ghost btn-sm" style="flex:1" onclick="go(4)"><i class="ti ti-user-shield"></i> কর্মকর্তা</button>
+        <button class="btn btn-ghost btn-sm" style="flex:1" onclick="go(5)"><i class="ti ti-briefcase"></i> আইনজীবী</button>
+      </div>
+      <div class="flex items-c g6" style="justify-content:center;margin-top:12px">
+        <i class="ti ti-phone" style="font-size:14px;color:var(--green)"></i>
+        <span class="t-xs t-muted">হেল্পলাইন: ১৬৪৩০ · সকাল ৮টা — রাত ৮টা</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S1: NID LOGIN ═══ -->
+<div class="screen" id="s1">
+  <div class="page-header">
+    <div><div class="page-title">পরিচয় যাচাই</div><div class="page-sub">জাতীয় পরিচয়পত্র দিয়ে নিরাপদ লগইন</div></div>
+  </div>
+  <div class="phone-frame">
+    <div class="phone-status">
+      <div class="phone-status-left">
+        <button onclick="go(0)" style="background:none;border:none;color:#fff;cursor:pointer;margin-right:4px"><i class="ti ti-arrow-left" style="font-size:16px"></i></button>
+        <div><div class="app-name-text">পরিচয় যাচাই</div><div class="app-sub-text">NID যাচাইকরণ</div></div>
+      </div>
+      <i class="ti ti-lock" style="color:rgba(255,255,255,.7);font-size:15px"></i>
+    </div>
+    <div class="phone-content">
+      <div class="steps-bar"><div class="step-seg done"></div><div class="step-seg active"></div><div class="step-seg pending"></div></div>
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="width:54px;height:54px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;margin:0 auto 8px"><i class="ti ti-id" style="font-size:26px;color:var(--blue)"></i></div>
+        <div class="fw6 t-sm">জাতীয় পরিচয়পত্র</div>
+        <div class="t-xs t-muted">আপনার NID ও মোবাইল নম্বর দিন</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">জাতীয় পরিচয়পত্র নম্বর <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="tel" placeholder="১৯ ডিজিটের NID নম্বর" value="1991012345678901">
+      </div>
+      <div class="field-group">
+        <label class="field-label">মোবাইল নম্বর <span style="color:var(--red)">*</span></label>
+        <input class="field-input" type="tel" placeholder="০১XXXXXXXXX" value="01711234567">
+      </div>
+      <div class="card-sm flex items-c g8" style="margin-bottom:12px">
+        <i class="ti ti-shield-check" style="font-size:18px;color:var(--green)"></i>
+        <div class="t-xs t-muted">আপনার তথ্য এন্ড-টু-এন্ড এনক্রিপ্টেড। শুধুমাত্র আইনি সহায়তার জন্য ব্যবহৃত হবে।</div>
+      </div>
+      <button class="btn btn-primary" onclick="document.getElementById('otp-sec').style.display='block'"><i class="ti ti-send"></i> OTP পাঠান</button>
+      <div id="otp-sec" style="display:none">
+        <div class="field-group">
+          <label class="field-label">OTP কোড (SMS থেকে)</label>
+          <input class="field-input" type="tel" placeholder="৬ ডিজিটের OTP" value="847391">
+        </div>
+        <div class="ai-panel" style="margin-bottom:10px">
+          <div class="ai-label"><i class="ti ti-check"></i> NID যাচাই সম্পন্ন</div>
+          <div class="ai-text">মোঃ রফিকুল ইসলাম · জেলা: টাঙ্গাইল · বয়স: ৪৫ · সক্রিয় NID</div>
+        </div>
+        <button class="btn btn-primary" onclick="go(2)"><i class="ti ti-arrow-right"></i> পরবর্তী ধাপ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S2: VOICE COMPLAINT ═══ -->
+<div class="screen" id="s2">
+  <div class="page-header">
+    <div><div class="page-title">অভিযোগ দাখিল</div><div class="page-sub">ভয়েস ও টেক্সট উভয় মাধ্যমে</div></div>
+    <span class="badge badge-purple"><i class="ti ti-cpu"></i> AI সহায়তা চালু</span>
+  </div>
+  <div class="phone-frame">
+    <div class="phone-status">
+      <div class="phone-status-left">
+        <button onclick="go(1)" style="background:none;border:none;color:#fff;cursor:pointer;margin-right:4px"><i class="ti ti-arrow-left" style="font-size:16px"></i></button>
+        <div><div class="app-name-text">অভিযোগ দাখিল</div><div class="app-sub-text">ধাপ ১ / ৩</div></div>
+      </div>
+      <span class="badge badge-green" style="font-size:10px">AI</span>
+    </div>
+    <div class="phone-content">
+      <div class="steps-bar"><div class="step-seg done"></div><div class="step-seg done"></div><div class="step-seg active"></div></div>
+      <div class="voice-box">
+        <div class="t-xs t-muted mb8" style="text-align:center">AI সহকারী জিজ্ঞেস করছে:</div>
+        <div class="fw6 t-sm" style="color:#0F5C3A;text-align:center;margin-bottom:10px">"আপনার সমস্যাটি কী বলুন?"</div>
+        <div class="mic-btn" style="width:42px;height:42px"><i class="ti ti-microphone" style="font-size:20px"></i></div>
+        <div class="wave-bars" style="margin-top:8px"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div>
+        <div style="text-align:center;font-size:11px;color:#0F5C3A">শুনছি... বলুন</div>
+      </div>
+      <div class="card-sm mb8">
+        <div class="flex items-c g6 mb4">
+          <i class="ti ti-text-recognition" style="font-size:14px;color:var(--blue)"></i>
+          <span class="t-xs t-muted">আপনি বললেন:</span>
+        </div>
+        <div class="t-sm">"আমার জমির সীমানা নিয়ে প্রতিবেশীর সাথে বিরোধ হয়েছে। তারা আমার জমিতে বেড়া দিয়ে নিয়েছে।"</div>
+      </div>
+      <div class="ai-panel">
+        <div class="ai-label"><i class="ti ti-cpu"></i> AI বিশ্লেষণ</div>
+        <div class="ai-text">বিরোধের ধরন: <strong>জমির সীমানা বিরোধ</strong><br>প্রযোজ্য ধারা: CPC §৮৯A · আইন সহায়তা §২১ক<br>বিভাগ: ভূমি মামলা (Land Dispute)</div>
+      </div>
+      <div class="sec-label">বিরোধের ধরন নির্বাচন করুন</div>
+      <div class="type-btn active"><div class="type-icon" style="background:var(--green-light)"><i class="ti ti-map-pin" style="color:var(--green)"></i></div><div><div class="fw5 t-sm">জমি বিরোধ</div><div class="t-xs t-muted">সীমানা, দলিল, দখল</div></div></div>
+      <div class="type-btn"><div class="type-icon" style="background:var(--blue-light)"><i class="ti ti-users" style="color:var(--blue)"></i></div><div><div class="fw5 t-sm">পারিবারিক বিরোধ</div><div class="t-xs t-muted">বিবাহ, ভরণপোষণ, উত্তরাধিকার</div></div></div>
+      <div class="type-btn"><div class="type-icon" style="background:var(--amber-light)"><i class="ti ti-currency-taka" style="color:var(--amber)"></i></div><div><div class="fw5 t-sm">ঋণ বিরোধ</div><div class="t-xs t-muted">ব্যাংক ঋণ, ব্যক্তিগত ঋণ</div></div></div>
+      <div class="type-btn"><div class="type-icon" style="background:var(--purple-light)"><i class="ti ti-home" style="color:var(--purple)"></i></div><div><div class="fw5 t-sm">ভাড়া বিরোধ</div><div class="t-xs t-muted">বাড়ি ভাড়া, উচ্ছেদ</div></div></div>
+      <div class="flex g8" style="margin-top:8px">
+        <button class="btn btn-secondary btn-sm" style="flex:1"><i class="ti ti-camera"></i> ছবি তুলুন</button>
+        <button class="btn btn-secondary btn-sm" style="flex:1"><i class="ti ti-upload"></i> ডকুমেন্ট</button>
+      </div>
+      <button class="btn btn-primary" style="margin-top:8px" onclick="go(3)"><i class="ti ti-arrow-right"></i> পরবর্তী ধাপ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S3: CASE SUMMARY ═══ -->
+<div class="screen" id="s3">
+  <div class="page-header">
+    <div><div class="page-title">মামলার সারসংক্ষেপ</div><div class="page-sub">দাখিলের আগে সকল তথ্য যাচাই করুন</div></div>
+  </div>
+  <div class="phone-frame">
+    <div class="phone-status">
+      <div class="phone-status-left">
+        <button onclick="go(2)" style="background:none;border:none;color:#fff;cursor:pointer;margin-right:4px"><i class="ti ti-arrow-left" style="font-size:16px"></i></button>
+        <div><div class="app-name-text">মামলার সারসংক্ষেপ</div><div class="app-sub-text">দাখিলের আগে পরীক্ষা করুন</div></div>
+      </div>
+    </div>
+    <div class="phone-content">
+      <div class="ai-panel mb8">
+        <div class="ai-label"><i class="ti ti-file-check"></i> AI প্রস্তুত অভিযোগ</div>
+        <div class="ai-text">জমির সীমানা বিরোধ — প্রতিবেশী অবৈধভাবে ০.৩ একর জমিতে বেড়া স্থাপন করেছেন।</div>
+      </div>
+      <div class="card">
+        <div class="sec-label">মামলার তথ্য</div>
+        <div class="flex jc-b mb8"><span class="t-muted t-xs">মামলার ধরন</span><span class="badge badge-green">ভূমি বিরোধ</span></div>
+        <div class="flex jc-b mb8"><span class="t-muted t-xs">বাদী</span><span class="t-sm fw5">মোঃ রফিকুল ইসলাম</span></div>
+        <div class="flex jc-b mb8"><span class="t-muted t-xs">বিবাদী</span><span class="t-sm fw5">মোঃ করিম সরদার</span></div>
+        <div class="flex jc-b mb8"><span class="t-muted t-xs">জেলা আদালত</span><span class="t-sm">টাঙ্গাইল জজ কোর্ট</span></div>
+        <div class="flex jc-b"><span class="t-muted t-xs">প্রযোজ্য আইন</span><span class="t-xs fw5 t-green">CPC §৮৯A</span></div>
+      </div>
+      <div class="card">
+        <div class="sec-label">সংযুক্ত প্রমাণাদি</div>
+        <div class="flex items-c g6 mb8"><i class="ti ti-file-text" style="font-size:14px;color:var(--blue)"></i><span class="t-sm">জমির দলিল (দলিল_001.pdf)</span><span class="badge badge-green" style="margin-left:auto">✓</span></div>
+        <div class="flex items-c g6"><i class="ti ti-photo" style="font-size:14px;color:var(--blue)"></i><span class="t-sm">সীমানা ছবি (photo_1.jpg)</span><span class="badge badge-green" style="margin-left:auto">✓</span></div>
+      </div>
+      <div class="card-warn">
+        <div class="flex items-c g6 mb4"><i class="ti ti-alert-circle" style="font-size:14px;color:var(--amber)"></i><span class="t-xs fw5" style="color:#7A4E00">বাধ্যতামূলক মধ্যস্থতা প্রয়োজন</span></div>
+        <div class="t-xs" style="color:#7A4E00">আইন সহায়তা অধ্যাদেশ §২১ক অনুযায়ী এই মামলায় প্রথমে মধ্যস্থতা আবশ্যক।</div>
+      </div>
+      <div class="flex g8" style="margin-top:4px">
+        <button class="btn btn-secondary btn-sm" style="flex:1"><i class="ti ti-edit"></i> সংশোধন</button>
+        <button class="btn btn-primary btn-sm" style="flex:1;margin-bottom:0" onclick="go(4)"><i class="ti ti-check"></i> সঠিক আছে</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S4: OFFICER PANEL ═══ -->
+<div class="screen" id="s4">
+  <div class="page-header">
+    <div><div class="page-title">কর্মকর্তা পর্যালোচনা</div><div class="page-sub">জেলা আইনি সহায়তা অফিস — টাঙ্গাইল</div></div>
+    <span class="badge badge-amber"><i class="ti ti-bell"></i> ৭ নতুন মামলা</span>
+  </div>
+  <div class="panel-wrap">
+    <div class="panel-head">
+      <i class="ti ti-user-shield" style="font-size:22px"></i>
+      <div><div class="panel-head-title">জেলা আইনি কর্মকর্তা ড্যাশবোর্ড</div><div class="panel-head-sub">ডিএলও মোঃ শফিকুল ইসলাম · টাঙ্গাইল</div></div>
+    </div>
+    <div class="panel-body">
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">মোট মামলা</div><div class="metric-val">১৪৩</div><div class="metric-sub">↑ ১২% এই মাসে</div></div>
+        <div class="metric-card"><div class="metric-label">পর্যালোচনা প্রয়োজন</div><div class="metric-val" style="color:var(--amber)">৭</div><div class="metric-sub" style="color:var(--amber)">দ্রুত ব্যবস্থা নিন</div></div>
+        <div class="metric-card"><div class="metric-label">মধ্যস্থতা চলছে</div><div class="metric-val" style="color:var(--blue)">২৮</div><div class="metric-sub" style="color:var(--blue)">৩ আজ নির্ধারিত</div></div>
+        <div class="metric-card"><div class="metric-label">নিষ্পত্তি হার</div><div class="metric-val" style="color:var(--green)">৭৪%</div><div class="metric-sub">জাতীয় গড়ের উপরে</div></div>
+      </div>
+      <div class="sec-label">নতুন মামলা — পর্যালোচনার অপেক্ষায়</div>
+      <div class="card">
+        <div class="flex jc-b items-c mb8">
+          <div><div class="fw5 t-sm">ODR-২০২৫-০৮৭৪১</div><div class="t-xs t-muted">রফিকুল ইসলাম বনাম করিম সরদার</div></div>
+          <span class="badge badge-green">ভূমি বিরোধ</span>
+        </div>
+        <div class="card-sm" style="margin-bottom:8px">
+          <div class="sec-label" style="margin-bottom:4px">AI সারসংক্ষেপ</div>
+          <div class="t-xs t-secondary">টাঙ্গাইল জেলার সন্তোষ উপজেলায় জমির সীমানা বিরোধ। বাদী দাবি করছেন বিবাদী অবৈধভাবে ০.৩ একর জমিতে বেড়া স্থাপন করেছেন। দলিল ও ছবি সংযুক্ত।</div>
+        </div>
+        <div class="flex jc-b mb8"><span class="t-xs t-muted">এখতিয়ার</span><span class="t-xs fw5">টাঙ্গাইল জেলা জজ কোর্ট</span></div>
+        <div class="flex jc-b mb12"><span class="t-xs t-muted">প্রযোজ্য ধারা</span><span class="t-xs" style="color:var(--blue)">CPC §৮৯A · আইন সহায়তা §২১ক</span></div>
+        <div class="flex g8">
+          <button class="btn btn-primary btn-sm" style="flex:2" onclick="go(5)"><i class="ti ti-check"></i> মধ্যস্থতায় পাঠান</button>
+          <button class="btn btn-secondary btn-sm" style="flex:1"><i class="ti ti-info-circle"></i> আরো তথ্য</button>
+          <button class="btn btn-secondary btn-sm" style="flex:1;color:var(--red)"><i class="ti ti-x"></i> বাতিল</button>
+        </div>
+      </div>
+      <div class="card" style="opacity:.55">
+        <div class="flex jc-b items-c"><div><div class="fw5 t-sm">ODR-২০২৫-০৮৭৪০</div><div class="t-xs t-muted">খালেদা বেগম বনাম আবুল কাশেম</div></div><span class="badge badge-blue">পারিবারিক</span></div>
+      </div>
+      <div class="card" style="opacity:.35">
+        <div class="flex jc-b items-c"><div><div class="fw5 t-sm">ODR-২০২৫-০৮৭৩৯</div><div class="t-xs t-muted">নুরুল হক বনাম সোনালী ব্যাংক</div></div><span class="badge badge-amber">ঋণ বিরোধ</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S5: LAWYER MATCHING ═══ -->
+<div class="screen" id="s5">
+  <div class="page-header">
+    <div><div class="page-title">আইনজীবী নির্বাচন</div><div class="page-sub">AI সুপারিশকৃত — ভূমি বিরোধ বিশেষজ্ঞ</div></div>
+    <span class="badge badge-purple"><i class="ti ti-cpu"></i> AI র‍্যাংকিং</span>
+  </div>
+  <div style="max-width:560px">
+    <div class="ai-panel mb12">
+      <div class="ai-label"><i class="ti ti-cpu"></i> AI ব্যাখ্যা — এই আইনজীবীরা কেন নির্বাচিত?</div>
+      <div class="ai-text">ভূমি মামলায় অভিজ্ঞতা (৬০%), নিষ্পত্তির হার (৩০%) ও গ্রাহক রেটিং (১০%) ওজন দিয়ে সুপারিশ করা হয়েছে।</div>
+    </div>
+
+    <div class="lawyer-card best">
+      <div style="position:relative;margin-bottom:8px">
+        <span class="badge badge-green" style="position:absolute;right:0;top:0"><i class="ti ti-star"></i> সেরা মিল</span>
+      </div>
+      <div class="lc-top">
+        <div class="lc-avatar" style="background:var(--green-light);color:#0F5C3A">AR</div>
+        <div style="flex:1">
+          <div class="fw6 t-sm">অ্যাডভোকেট আনিসুর রহমান</div>
+          <div class="stars">★★★★★</div>
+          <div class="t-xs t-muted">৪.৯/৫ · ১২৬টি মামলা সমাধান · টাঙ্গাইল বার</div>
+        </div>
+      </div>
+      <div class="flex fw g4 mb8">
+        <span class="tag sel">ভূমি আইন</span><span class="tag sel">সম্পত্তি বিরোধ</span><span class="tag">টাঙ্গাইল</span><span class="tag">দেওয়ানি</span>
+      </div>
+      <div class="card-sm mb8">
+        <div class="flex jc-b"><span class="t-xs t-muted">ভূমি মামলায় সাফল্যের হার</span><span class="t-xs fw6 t-green">৮৩%</span></div>
+        <div class="prog-wrap"><div class="prog-fill" style="width:83%"></div></div>
+      </div>
+      <div class="flex jc-b mb8">
+        <span class="t-xs t-muted">গড় নিষ্পত্তির সময়</span><span class="t-xs fw5">১৪ দিন</span>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="go(6)"><i class="ti ti-check"></i> নির্বাচন করুন ও এগিয়ে যান</button>
+    </div>
+
+    <div class="lawyer-card">
+      <div class="lc-top">
+        <div class="lc-avatar" style="background:var(--purple-light);color:#3A2470">SB</div>
+        <div style="flex:1">
+          <div class="fw6 t-sm">অ্যাডভোকেট সুমাইয়া বেগম</div>
+          <div class="stars">★★★★☆</div>
+          <div class="t-xs t-muted">৪.৭/৫ · ৮৯টি মামলা সমাধান · ঢাকা বার</div>
+        </div>
+      </div>
+      <div class="flex fw g4 mb8"><span class="tag">পারিবারিক আইন</span><span class="tag">ভূমি</span><span class="tag">নারী অধিকার</span></div>
+      <div class="card-sm mb8">
+        <div class="flex jc-b"><span class="t-xs t-muted">ভূমি মামলায় সাফল্যের হার</span><span class="t-xs fw6 t-green">৭৬%</span></div>
+        <div class="prog-wrap"><div class="prog-fill" style="width:76%"></div></div>
+      </div>
+      <button class="btn btn-outline btn-sm"><i class="ti ti-check"></i> নির্বাচন করুন</button>
+    </div>
+
+    <div class="lawyer-card">
+      <div class="lc-top">
+        <div class="lc-avatar" style="background:var(--amber-light);color:#7A4E00">MH</div>
+        <div style="flex:1">
+          <div class="fw6 t-sm">অ্যাডভোকেট মাহমুদুল হক</div>
+          <div class="stars">★★★★☆</div>
+          <div class="t-xs t-muted">৪.৬/৫ · ৭৩টি মামলা সমাধান · টাঙ্গাইল বার</div>
+        </div>
+      </div>
+      <div class="flex fw g4 mb8"><span class="tag">দেওয়ানি আইন</span><span class="tag">সম্পত্তি</span><span class="tag">উত্তরাধিকার</span></div>
+      <div class="card-sm mb8">
+        <div class="flex jc-b"><span class="t-xs t-muted">ভূমি মামলায় সাফল্যের হার</span><span class="t-xs fw6 t-green">৭১%</span></div>
+        <div class="prog-wrap"><div class="prog-fill" style="width:71%"></div></div>
+      </div>
+      <button class="btn btn-outline btn-sm"><i class="ti ti-check"></i> নির্বাচন করুন</button>
+    </div>
+
+    <div class="card-sm" style="margin-top:4px">
+      <div class="flex items-c g6"><i class="ti ti-info-circle" style="font-size:14px;color:var(--blue)"></i><div class="t-xs t-secondary">আইনজীবী নির্বাচনের পর তাঁর সাথে প্রথমে একটি পরামর্শ সেশন হবে। এটি সম্পূর্ণ বিনামূল্যে (আইনি সহায়তা কার্ডধারীদের জন্য)।</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S6: SCHEDULE ═══ -->
+<div class="screen" id="s6">
+  <div class="page-header">
+    <div><div class="page-title">মধ্যস্থতার সময়সূচি</div><div class="page-sub">সুবিধামত সময় ও মাধ্যম বেছে নিন</div></div>
+  </div>
+  <div class="phone-frame">
+    <div class="phone-status">
+      <div class="phone-status-left">
+        <button onclick="go(5)" style="background:none;border:none;color:#fff;cursor:pointer;margin-right:4px"><i class="ti ti-arrow-left" style="font-size:16px"></i></button>
+        <div><div class="app-name-text">সময়সূচি নির্ধারণ</div><div class="app-sub-text">মধ্যস্থতা সেশন</div></div>
+      </div>
+      <i class="ti ti-calendar" style="color:rgba(255,255,255,.8);font-size:15px"></i>
+    </div>
+    <div class="phone-content">
+      <div class="card mb12">
+        <div class="sec-label">নির্বাচিত আইনজীবী</div>
+        <div class="flex items-c g8">
+          <div class="lc-avatar" style="width:38px;height:38px;font-size:13px;background:var(--green-light);color:#0F5C3A">AR</div>
+          <div><div class="fw5 t-sm">অ্যাডভোকেট আনিসুর রহমান</div><div class="t-xs t-muted">টাঙ্গাইল · ভূমি আইন বিশেষজ্ঞ</div></div>
+        </div>
+      </div>
+      <div class="sec-label">তারিখ নির্বাচন — মার্চ ২০২৫</div>
+      <div class="cal-grid mb12">
+        <div class="cal-head">রবি</div><div class="cal-head">সোম</div><div class="cal-head">মঙ্গল</div><div class="cal-head">বুধ</div><div class="cal-head">বৃহ</div><div class="cal-head">শুক্র</div><div class="cal-head">শনি</div>
+        <div class="cal-day disabled">২</div><div class="cal-day disabled">৩</div>
+        <div class="cal-day avail">৪</div><div class="cal-day avail">৫</div>
+        <div class="cal-day sel">৬</div>
+        <div class="cal-day disabled">৭</div><div class="cal-day avail">৮</div>
+        <div class="cal-day avail">৯</div><div class="cal-day avail">১০</div><div class="cal-day avail">১১</div><div class="cal-day avail">১২</div><div class="cal-day disabled">১৩</div><div class="cal-day disabled">১৪</div><div class="cal-day avail">১৫</div>
+      </div>
+      <div class="sec-label">সময় নির্বাচন (৬ মার্চ)</div>
+      <div class="slot-grid">
+        <div class="slot sel"><div class="slot-time">সকাল ১০:০০</div><div class="slot-avail t-green">উপলব্ধ</div></div>
+        <div class="slot"><div class="slot-time">দুপুর ২:০০</div><div class="slot-avail">উপলব্ধ</div></div>
+        <div class="slot"><div class="slot-time">বিকাল ৪:০০</div><div class="slot-avail">উপলব্ধ</div></div>
+        <div class="slot full"><div class="slot-time">সন্ধ্যা ৬:০০</div><div class="slot-avail">পূর্ণ</div></div>
+      </div>
+      <div class="sec-label">অংশগ্রহণের মাধ্যম</div>
+      <div class="flex g8 mb12">
+        <div style="flex:1;padding:12px;border-radius:var(--radius);border:2px solid var(--green);background:var(--green-light);text-align:center;cursor:pointer">
+          <i class="ti ti-video" style="font-size:22px;color:var(--green)"></i>
+          <div class="t-xs fw5 t-green" style="margin-top:4px">ভিডিও কল</div>
+        </div>
+        <div style="flex:1;padding:12px;border-radius:var(--radius);border:1.5px solid var(--gray2);text-align:center;cursor:pointer">
+          <i class="ti ti-phone" style="font-size:22px;color:var(--text3)"></i>
+          <div class="t-xs fw5 t-muted" style="margin-top:4px">ফোন কল</div>
+        </div>
+        <div style="flex:1;padding:12px;border-radius:var(--radius);border:1.5px solid var(--gray2);text-align:center;cursor:pointer">
+          <i class="ti ti-map-pin" style="font-size:22px;color:var(--text3)"></i>
+          <div class="t-xs fw5 t-muted" style="margin-top:4px">সরাসরি</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="go(7)"><i class="ti ti-calendar-check"></i> সময়সূচি নিশ্চিত করুন</button>
+      <div class="flex items-c g6" style="justify-content:center;margin-top:6px">
+        <i class="ti ti-message" style="font-size:13px;color:var(--green)"></i>
+        <span class="t-xs t-muted">SMS নিশ্চিতকরণ পাঠানো হবে — 01711234567</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S7: MEDIATION ROOM ═══ -->
+<div class="screen" id="s7">
+  <div class="page-header">
+    <div><div class="page-title">অনলাইন মধ্যস্থতা কক্ষ</div><div class="page-sub">ODR-২০২৫-০৮৭৪১ · ৬ মার্চ ২০২৫, সকাল ১০:০০</div></div>
+    <span class="badge badge-live"><i class="ti ti-circle-dot"></i> লাইভ সেশন</span>
+  </div>
+  <div class="panel-wrap" style="max-width:640px">
+    <div class="panel-head">
+      <i class="ti ti-messages" style="font-size:20px"></i>
+      <div><div class="panel-head-title">মধ্যস্থতা কক্ষ</div><div class="panel-head-sub">৩ জন অংশগ্রহণকারী সংযুক্ত</div></div>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <span class="badge badge-green"><i class="ti ti-clock"></i> ২২ মিনিট</span>
+        <span class="badge badge-live"><i class="ti ti-record-mail"></i> রেকর্ডিং</span>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="video-grid" style="margin-bottom:14px">
+        <div class="video-tile" style="background:var(--green-light)">
+          <div class="lc-avatar" style="margin:0 auto;background:var(--green);color:#fff;width:40px;height:40px">RI</div>
+          <div class="vt-name" style="color:#0F5C3A">রফিকুল ইসলাম</div>
+          <div class="vt-role" style="color:var(--green)">বাদী</div>
+          <div style="margin-top:5px"><i class="ti ti-microphone" style="font-size:14px;color:var(--green)"></i></div>
+        </div>
+        <div class="video-tile" style="background:var(--blue-light)">
+          <div class="lc-avatar" style="margin:0 auto;background:var(--blue);color:#fff;width:40px;height:40px">AR</div>
+          <div class="vt-name" style="color:#1A4F8A">অ্যা. আনিসুর</div>
+          <div class="vt-role" style="color:var(--blue)">মধ্যস্থকারী</div>
+          <div style="margin-top:5px"><i class="ti ti-microphone" style="font-size:14px;color:var(--blue)"></i></div>
+        </div>
+        <div class="video-tile" style="background:var(--gray)">
+          <div class="lc-avatar" style="margin:0 auto;background:var(--gray2);color:var(--text3);width:40px;height:40px">KS</div>
+          <div class="vt-name">করিম সরদার</div>
+          <div class="vt-role t-muted">বিবাদী</div>
+          <div style="margin-top:5px"><i class="ti ti-microphone-off" style="font-size:14px;color:var(--text3)"></i></div>
+        </div>
+      </div>
+      <div class="chat-area">
+        <div class="msg msg-l"><div class="msg-who">অ্যা. আনিসুর রহমান</div><div class="mb-bubble">আসুন আমরা শান্তিপূর্ণভাবে সমাধান খোঁজার চেষ্টা করি। উভয় পক্ষের কথা শুনব।</div></div>
+        <div class="msg msg-r"><div class="msg-who" style="text-align:right">রফিকুল ইসলাম</div><div class="mb-bubble">আমার জমির ০.৩ একর নিয়ে নেওয়া হয়েছে। দলিলে স্পষ্ট।</div></div>
+        <div class="msg msg-l"><div class="msg-who">করিম সরদার</div><div class="mb-bubble">আমি মনে করি পুরানো দলিলে সীমানা ভিন্নভাবে আছে।</div></div>
+      </div>
+      <div class="ai-panel mb10">
+        <div class="ai-label"><i class="ti ti-bulb"></i> AI সমঝোতার প্রস্তাব</div>
+        <div class="ai-text">প্রস্তাব: বিশেষজ্ঞ জরিপকারী দিয়ে সীমানা পুনর্নির্ধারণ। উভয় পক্ষ জরিপের খরচ সমানভাবে বহন করবেন। জরিপের ফল উভয় পক্ষ চূড়ান্ত বলে মানবেন।<br><span style="font-size:10px;opacity:.7">অনুরূপ ৮৭% মামলায় এই প্রস্তাব গৃহীত হয়েছে।</span></div>
+      </div>
+      <div class="flex g8">
+        <button class="btn btn-primary btn-sm" style="flex:1" onclick="go(8)"><i class="ti ti-check"></i> সমঝোতা গ্রহণ</button>
+        <button class="btn btn-secondary btn-sm" style="flex:1"><i class="ti ti-arrows-exchange"></i> আলোচনা চালু রাখুন</button>
+        <button class="btn btn-secondary btn-sm" style="flex:1;color:var(--red)" onclick="go(9)"><i class="ti ti-x"></i> ব্যর্থ ঘোষণা</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S8: SETTLEMENT ═══ -->
+<div class="screen" id="s8">
+  <div class="page-header">
+    <div><div class="page-title">সমঝোতা চুক্তি</div><div class="page-sub">ডিজিটাল মধ্যস্থতা ডিক্রি — আদালত ডিক্রি হিসেবে কার্যকর</div></div>
+    <span class="badge badge-green"><i class="ti ti-shield-check"></i> §২১গ অনুযায়ী</span>
+  </div>
+  <div class="phone-frame">
+    <div class="phone-status">
+      <div class="phone-status-left">
+        <button onclick="go(7)" style="background:none;border:none;color:#fff;cursor:pointer;margin-right:4px"><i class="ti ti-arrow-left" style="font-size:16px"></i></button>
+        <div><div class="app-name-text">সমঝোতা চুক্তি</div><div class="app-sub-text">চূড়ান্ত স্বাক্ষর</div></div>
+      </div>
+      <span class="badge badge-green" style="font-size:10px">§২১গ</span>
+    </div>
+    <div class="phone-content">
+      <div style="text-align:center;margin-bottom:14px">
+        <div class="decree-seal"><i class="ti ti-file-certificate" style="font-size:24px;color:var(--green)"></i></div>
+        <div class="fw6" style="font-size:15px">মধ্যস্থতা চুক্তিপত্র</div>
+        <div class="t-xs t-muted" style="margin-top:2px">আইন সহায়তা অধ্যাদেশ ধারা ২১গ অনুযায়ী আদালত ডিক্রি হিসেবে কার্যকর</div>
+      </div>
+      <div class="card">
+        <div class="flex jc-b mb8"><span class="t-muted t-xs">মামলা নম্বর</span><span class="t-sm fw6">ODR-২০২৫-০৮৭৪১</span></div>
+        <div class="flex jc-b mb8"><span class="t-muted t-xs">তারিখ</span><span class="t-sm">৬ মার্চ, ২০২৫</span></div>
+        <div class="flex jc-b mb8"><span class="t-muted t-xs">জেলা</span><span class="t-sm">টাঙ্গাইল</span></div>
+        <div class="flex jc-b"><span class="t-muted t-xs">মধ্যস্থকারী</span><span class="t-sm">অ্যা. আনিসুর রহমান</span></div>
+        <hr>
+        <div class="sec-label">চুক্তির শর্তাবলী</div>
+        <div class="decree-doc">
+          ১. উভয় পক্ষ সম্মত হচ্ছেন যে সরকারি জরিপকারী দিয়ে সীমানা নির্ধারণ করা হবে।<br><br>
+          ২. জরিপের খরচ উভয় পক্ষ সমানভাবে বহন করবেন।<br><br>
+          ৩. জরিপের ফলাফল চূড়ান্ত এবং উভয় পক্ষ মেনে নেবেন কোনো আপিল ছাড়াই।
+        </div>
+      </div>
+      <div class="sec-label">ডিজিটাল স্বাক্ষর</div>
+      <div class="flex jc-b mb4"><span class="t-xs t-muted">বাদী — রফিকুল ইসলাম:</span><span class="badge badge-green"><i class="ti ti-check"></i> OTP স্বাক্ষরিত</span></div>
+      <div class="sig-box"><div style="text-align:center"><i class="ti ti-signature" style="font-size:22px"></i><div class="t-xs" style="margin-top:4px">করিম সরদারের আঙুলের স্বাক্ষর এখানে</div></div></div>
+      <button class="btn btn-primary" onclick="go(10)"><i class="ti ti-download"></i> ডিক্রি ডাউনলোড করুন</button>
+      <div class="flex items-c g6" style="justify-content:center;margin-top:6px">
+        <i class="ti ti-shield-check" style="font-size:13px;color:var(--green)"></i>
+        <span class="t-xs t-muted">SHA-256 হ্যাশ + টাইমস্ট্যাম্প সুরক্ষিত</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S9: ESCALATION ═══ -->
+<div class="screen" id="s9">
+  <div class="page-header">
+    <div><div class="page-title">আদালতে প্রেরণ</div><div class="page-sub">মধ্যস্থতা ব্যর্থ — কেস District Court CMS-এ পাঠানো হচ্ছে</div></div>
+    <span class="badge badge-red"><i class="ti ti-alert-triangle"></i> এসকালেশন</span>
+  </div>
+  <div class="phone-frame">
+    <div class="phone-status" style="background:var(--red)">
+      <div class="phone-status-left">
+        <button onclick="go(7)" style="background:none;border:none;color:#fff;cursor:pointer;margin-right:4px"><i class="ti ti-arrow-left" style="font-size:16px"></i></button>
+        <div><div class="app-name-text">মধ্যস্থতা ব্যর্থ</div><div class="app-sub-text">আদালতে প্রেরণ প্রক্রিয়া</div></div>
+      </div>
+      <i class="ti ti-gavel" style="color:rgba(255,255,255,.8);font-size:15px"></i>
+    </div>
+    <div class="phone-content">
+      <div class="card-danger" style="text-align:center">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--red-light);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;border:2px solid rgba(217,64,64,.3)">
+          <i class="ti ti-x" style="font-size:26px;color:var(--red)"></i>
+        </div>
+        <div class="fw6" style="font-size:15px;margin-bottom:4px">সমঝোতা হয়নি</div>
+        <div class="t-xs" style="color:#8B1A1A">মধ্যস্থতা প্রক্রিয়া সম্পন্ন। মামলাটি এখন আদালতে পাঠানো যাবে।</div>
+      </div>
+      <div class="card">
+        <div class="sec-label">আদালতে যা যাবে</div>
+        <div class="flex items-c g6 mb8"><i class="ti ti-check-circle" style="font-size:14px;color:var(--green)"></i><span class="t-sm">AI-প্রস্তুত মামলার আরজি (Bangla)</span></div>
+        <div class="flex items-c g6 mb8"><i class="ti ti-check-circle" style="font-size:14px;color:var(--green)"></i><span class="t-sm">সকল প্রমাণাদি ও দলিলপত্র</span></div>
+        <div class="flex items-c g6 mb8"><i class="ti ti-check-circle" style="font-size:14px;color:var(--green)"></i><span class="t-sm">মধ্যস্থতার সম্পূর্ণ লগ ও রেকর্ড</span></div>
+        <div class="flex items-c g6 mb8"><i class="ti ti-check-circle" style="font-size:14px;color:var(--green)"></i><span class="t-sm">NID-যাচাইকৃত পরিচয় নথি</span></div>
+        <div class="flex items-c g6"><i class="ti ti-api" style="font-size:14px;color:var(--blue)"></i><span class="t-sm t-secondary">District Court CMS API সংযোগ</span></div>
+      </div>
+      <div class="card-warn">
+        <div class="flex items-c g6"><i class="ti ti-info-circle" style="font-size:14px;color:var(--amber)"></i><span class="t-xs" style="color:#7A4E00">মধ্যস্থতার সময় তামাদির মেয়াদ বন্ধ ছিল — CPC §৮৯A অনুযায়ী আপনার অধিকার সুরক্ষিত।</span></div>
+      </div>
+      <button class="btn btn-danger" onclick="go(10)"><i class="ti ti-building-bank"></i> আদালতে পাঠান</button>
+      <button class="btn btn-secondary"><i class="ti ti-refresh"></i> পুনরায় মধ্যস্থতার চেষ্টা</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S10: CASE TRACKER ═══ -->
+<div class="screen" id="s10">
+  <div class="page-header">
+    <div><div class="page-title">মামলার অগ্রগতি</div><div class="page-sub">ODR-২০২৫-০৮৭৪১ · রিয়েল-টাইম আপডেট</div></div>
+    <span class="badge badge-amber"><i class="ti ti-clock"></i> চলমান</span>
+  </div>
+  <div class="phone-frame">
+    <div class="phone-status">
+      <div class="phone-status-left">
+        <button onclick="go(0)" style="background:none;border:none;color:#fff;cursor:pointer;margin-right:4px"><i class="ti ti-arrow-left" style="font-size:16px"></i></button>
+        <div><div class="app-name-text">আমার মামলা</div><div class="app-sub-text">অগ্রগতি ট্র্যাকার</div></div>
+      </div>
+      <span class="badge badge-amber" style="font-size:10px">চলমান</span>
+    </div>
+    <div class="phone-content">
+      <div class="card mb12">
+        <div class="flex jc-b mb4"><span class="t-xs t-muted">মামলার ধরন</span><span class="badge badge-green">ভূমি বিরোধ</span></div>
+        <div class="flex jc-b mb4"><span class="t-xs t-muted">দাখিলের তারিখ</span><span class="t-sm">১ মার্চ, ২০২৫</span></div>
+        <div class="flex jc-b"><span class="t-xs t-muted">বিবাদী</span><span class="t-sm">মোঃ করিম সরদার</span></div>
+      </div>
+      <div class="sec-label">মামলার ধাপসমূহ</div>
+      <ul class="timeline">
+        <li><div class="tl-dot tl-done"><i class="ti ti-check" style="font-size:13px"></i></div><div class="tl-body"><div class="tl-title">অভিযোগ দাখিল</div><div class="tl-sub">১ মার্চ, ২০২৫ · AI যাচাই ও NID স্ক্যান সম্পন্ন</div></div></li>
+        <li><div class="tl-dot tl-done"><i class="ti ti-check" style="font-size:13px"></i></div><div class="tl-body"><div class="tl-title">কর্মকর্তা পর্যালোচনা</div><div class="tl-sub">২ মার্চ, ২০২৫ · জেলা আইনি অফিস — অনুমোদিত</div></div></li>
+        <li><div class="tl-dot tl-done"><i class="ti ti-check" style="font-size:13px"></i></div><div class="tl-body"><div class="tl-title">আইনজীবী নিযুক্ত</div><div class="tl-sub">৩ মার্চ, ২০২৫ · অ্যাডভোকেট আনিসুর রহমান</div></div></li>
+        <li><div class="tl-dot tl-active"><i class="ti ti-clock" style="font-size:13px"></i></div><div class="tl-body"><div class="tl-title">মধ্যস্থতা নির্ধারিত</div><div class="tl-sub">৬ মার্চ ২০২৫, সকাল ১০:০০ · ভিডিও কল</div></div></li>
+        <li><div class="tl-dot tl-pending"></div><div class="tl-body"><div class="tl-title" style="color:var(--text3)">নিষ্পত্তি / আদালতে দাখিল</div><div class="tl-sub">মধ্যস্থতার ফলাফলের উপর নির্ভরশীল</div></div></li>
+      </ul>
+      <div class="card-sm flex items-c g8">
+        <i class="ti ti-bell" style="font-size:16px;color:var(--green)"></i>
+        <div><div class="t-xs fw5">SMS আপডেট সক্রিয়</div><div class="t-xs t-muted">প্রতিটি ধাপে 01711234567-এ SMS যাবে</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S11: DASHBOARD ═══ -->
+<div class="screen" id="s11">
+  <div class="page-header">
+    <div><div class="page-title">জাতীয় ODR ড্যাশবোর্ড</div><div class="page-sub">আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয় — রিয়েল-টাইম</div></div>
+    <span class="badge badge-green"><i class="ti ti-refresh"></i> লাইভ ডেটা</span>
+  </div>
+  <div class="panel-wrap">
+    <div class="panel-head">
+      <i class="ti ti-chart-bar" style="font-size:22px"></i>
+      <div><div class="panel-head-title">জাতীয় পারফরম্যান্স ড্যাশবোর্ড</div><div class="panel-head-sub">৬৪ জেলা · ৬ মার্চ ২০২৫, সকাল ১০:৩০</div></div>
+    </div>
+    <div class="panel-body">
+      <div class="metrics-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="metric-card"><div class="metric-label">আজকের মামলা</div><div class="metric-val">২৪৭</div><div class="metric-sub">↑ ১৮% গত সপ্তাহের চেয়ে</div></div>
+        <div class="metric-card"><div class="metric-label">জাতীয় নিষ্পত্তি হার</div><div class="metric-val" style="color:var(--green)">৭১%</div><div class="metric-sub">লক্ষ্যমাত্রা: ৭০%</div></div>
+        <div class="metric-card"><div class="metric-label">গড় নিষ্পত্তি সময়</div><div class="metric-val">১৮ দিন</div><div class="metric-sub">আগে ছিল ৩৪ দিন</div></div>
+        <div class="metric-card"><div class="metric-label">সক্রিয় জেলা</div><div class="metric-val">৬৪/৬৪</div><div class="metric-sub">সকল জেলা সংযুক্ত</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+        <div>
+          <div class="sec-label">মামলার ধরন বিভাজন</div>
+          <div class="card-sm flex jc-b items-c mb4"><div class="flex items-c g6"><div style="width:10px;height:10px;border-radius:50%;background:var(--green)"></div><span class="t-xs">ভূমি বিরোধ</span></div><div style="text-align:right"><div class="fw6 t-xs">৪২%</div><div class="prog-wrap" style="width:90px;margin-top:3px"><div class="prog-fill" style="width:42%"></div></div></div></div>
+          <div class="card-sm flex jc-b items-c mb4"><div class="flex items-c g6"><div style="width:10px;height:10px;border-radius:50%;background:var(--blue)"></div><span class="t-xs">পারিবারিক</span></div><div style="text-align:right"><div class="fw6 t-xs">২৮%</div><div class="prog-wrap" style="width:90px;margin-top:3px"><div class="prog-fill" style="width:28%;background:var(--blue)"></div></div></div></div>
+          <div class="card-sm flex jc-b items-c mb4"><div class="flex items-c g6"><div style="width:10px;height:10px;border-radius:50%;background:var(--amber)"></div><span class="t-xs">ঋণ বিরোধ</span></div><div style="text-align:right"><div class="fw6 t-xs">১৯%</div><div class="prog-wrap" style="width:90px;margin-top:3px"><div class="prog-fill" style="width:19%;background:var(--amber)"></div></div></div></div>
+          <div class="card-sm flex jc-b items-c"><div class="flex items-c g6"><div style="width:10px;height:10px;border-radius:50%;background:var(--purple)"></div><span class="t-xs">অন্যান্য</span></div><div style="text-align:right"><div class="fw6 t-xs">১১%</div><div class="prog-wrap" style="width:90px;margin-top:3px"><div class="prog-fill" style="width:11%;background:var(--purple)"></div></div></div></div>
+        </div>
+        <div>
+          <div class="sec-label">জেলা হিটম্যাপ (নিষ্পত্তির হার %)</div>
+          <div class="hm-grid">
+            <div class="hm-cell" style="background:#1B8C5C">ঢাকা</div>
+            <div class="hm-cell" style="background:#2B7A4B">চট্ট</div>
+            <div class="hm-cell" style="background:#1B8C5C">রাজশাহী</div>
+            <div class="hm-cell" style="background:#C07A00">খুলনা</div>
+            <div class="hm-cell" style="background:#1B8C5C">সিলেট</div>
+            <div class="hm-cell" style="background:#9A6000">বরিশাল</div>
+            <div class="hm-cell" style="background:#2B7A4B">ময়মনসিংহ</div>
+            <div class="hm-cell" style="background:#1B8C5C">কুমিল্লা</div>
+            <div class="hm-cell" style="background:#C07A00">রংপুর</div>
+            <div class="hm-cell" style="background:#2B7A4B">ফরিদপুর</div>
+            <div class="hm-cell" style="background:#9A6000">দিনাজপুর</div>
+            <div class="hm-cell" style="background:#1B8C5C">টাঙ্গাইল</div>
+            <div class="hm-cell" style="background:#2B7A4B">নরসিংদী</div>
+            <div class="hm-cell" style="background:#C07A00">পাবনা</div>
+          </div>
+          <div class="flex g8" style="margin-top:6px">
+            <div class="flex items-c g4"><div style="width:10px;height:10px;background:#1B8C5C;border-radius:3px"></div><span class="t-xs t-muted">৭০%+</span></div>
+            <div class="flex items-c g4"><div style="width:10px;height:10px;background:#C07A00;border-radius:3px"></div><span class="t-xs t-muted">৫০–৭০%</span></div>
+            <div class="flex items-c g4"><div style="width:10px;height:10px;background:#9A6000;border-radius:3px"></div><span class="t-xs t-muted">৫০% এর কম</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sec-label">শীর্ষ আইনজীবীদের পারফরম্যান্স</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div class="card-sm"><div class="flex items-c g6 mb4"><div class="lc-avatar" style="width:32px;height:32px;font-size:11px;background:var(--green-light);color:#0F5C3A">AR</div><div><div class="t-xs fw6">অ্যা. আনিসুর</div><div class="t-xs t-muted">টাঙ্গাইল</div></div></div><div class="flex jc-b"><span class="t-xs t-muted">নিষ্পত্তি</span><span class="t-xs fw6 t-green">৮৩%</span></div><div class="flex jc-b mt4"><span class="t-xs t-muted">মামলা</span><span class="t-xs fw5">১২৬</span></div></div>
+        <div class="card-sm"><div class="flex items-c g6 mb4"><div class="lc-avatar" style="width:32px;height:32px;font-size:11px;background:var(--purple-light);color:#3A2470">SB</div><div><div class="t-xs fw6">অ্যা. সুমাইয়া</div><div class="t-xs t-muted">ঢাকা</div></div></div><div class="flex jc-b"><span class="t-xs t-muted">নিষ্পত্তি</span><span class="t-xs fw6 t-green">৭৬%</span></div><div class="flex jc-b mt4"><span class="t-xs t-muted">মামলা</span><span class="t-xs fw5">৮৯</span></div></div>
+        <div class="card-sm"><div class="flex items-c g6 mb4"><div class="lc-avatar" style="width:32px;height:32px;font-size:11px;background:var(--amber-light);color:#7A4E00">MH</div><div><div class="t-xs fw6">অ্যা. মাহমুদুল</div><div class="t-xs t-muted">টাঙ্গাইল</div></div></div><div class="flex jc-b"><span class="t-xs t-muted">নিষ্পত্তি</span><span class="t-xs fw6 t-green">৭১%</span></div><div class="flex jc-b mt4"><span class="t-xs t-muted">মামলা</span><span class="t-xs fw5">৭৩</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+const screens = document.querySelectorAll('.screen');
+const items = document.querySelectorAll('.sb-item');
+function go(n) {
+  screens.forEach((s,i) => s.classList.toggle('active', i===n));
+  items.forEach((it,i) => it.classList.toggle('active', i===n));
+  document.querySelector('.main').scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
